@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TapeGo - Tape Selera Nusantara</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    .anim-fade { animation: fadeUp 0.6s ease both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.2s; }
+    .anim-d3 { animation-delay: 0.3s; }
+    .anim-d4 { animation-delay: 0.4s; }
+    .anim-d5 { animation-delay: 0.5s; }
+    .anim-d6 { animation-delay: 0.6s; }
+    .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .btn-add { transition: all 0.25s ease; }
+    .btn-add:hover { transform: scale(1.05); }
+    .toast-enter { animation: slideIn 0.4s ease both; }
+    .badge-pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+    .cart-panel { transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.35s ease; }
+    .cart-panel.hidden-panel { transform: translateX(100%); opacity: 0; pointer-events: none; }
+    .cart-panel.visible-panel { transform: translateX(0); opacity: 1; pointer-events: auto; }
+    .overlay { transition: opacity 0.3s ease; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .input-field { width: 100%; padding: 12px 16px; border-radius: 12px; border: 2px solid #E8D5C0; font-family: inherit; transition: all 0.3s ease; }
+    .input-field:focus { outline: none; border-color: #8B5E3C; background: #FDF6EE; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .breadcrumb a { cursor: pointer; text-decoration: none; transition: opacity 0.3s; }
+    .breadcrumb a:hover { opacity: 0.7; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body" style="background-color: #FDF6EE;">
+  <div id="app" class="w-full h-full overflow-auto" style="background-color: #FDF6EE;"><!-- Navbar -->
+   <nav class="sticky top-0 z-30 backdrop-blur-md border-b" style="background: rgba(253,246,238,0.92); border-color: #E8D5C0;">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-2 cursor-pointer" onclick="goToPage('home')">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold" style="background: linear-gradient(135deg, #8B5E3C, #C0392B); color: #FDF6EE;">
+       TG
+      </div><span id="nav-shop-name" class="font-heading font-bold text-xl" style="color: #3D2B1F;">TapeGo</span>
+     </div>
+     <div class="flex items-center gap-4"><button id="cart-btn" class="relative p-2 rounded-full transition-colors" style="color: #8B5E3C;" onclick="toggleCart()"> <i data-lucide="shopping-bag" style="width:24px;height:24px;"></i> <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center badge-pulse" style="background:#C0392B;color:#FDF6EE;display:none;">0</span> </button>
+     </div>
+    </div>
+   </nav><!-- HOME PAGE -->
+   <div id="home-page" class="page active"><!-- Hero -->
+    <section class="relative overflow-hidden" style="background: linear-gradient(135deg, #8B5E3C 0%, #6B4226 50%, #3D2B1F 100%);">
+     <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #ffffff 1px, transparent 1px), radial-gradient(circle at 80% 20%, #FDF6EE 1px, transparent 1px); background-size: 60px 60px, 40px 40px;"></div>
+     <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+       <!-- Kolom Kiri - Gambar SVG Tape -->
+       <div class="flex justify-center anim-fade anim-d1anim-fade anim-d1 p-6 rounded-2xl" style="background: #a57e4e;">
+        <img src="https://th.bing.com/th/id/OIP.zAqv6P2yvRJyokpJ16HcOwHaEN?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tape">
+       </div><!-- Kolom Kanan - Teks -->
+       <div>
+        <div class="anim-fade anim-d2 inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-6" style="background: rgba(253,246,238,0.15); color: #F5DEB3; border: 1px solid rgba(253,246,238,0.2);">
+         <span id="promo-badge">🎉 Pesan Sekarang - Promo Spesial Tersedia!</span>
+        </div>
+        <h1 id="hero-title" class="font-heading font-800 text-4xl md:text-5xl leading-tight mb-4 anim-fade anim-d3" style="color: #FDF6EE;">Tape Selera Nusantara</h1>
+        <p id="hero-tagline" class="text-lg md:text-xl mb-8 anim-fade anim-d4 leading-relaxed" style="color: #E8D5C0;">Cita rasa tradisional, kemudahan modern. Tape berkualitas premium yang dibuat dengan resep autentik turun-temurun, kini hadir untuk Anda melalui TapeGo.</p><button onclick="goToPage('products')" class="anim-fade anim-d5 inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-lg transition-all hover:scale-105" style="background: #FDF6EE; color: #3D2B1F; border: none; cursor: pointer;"> Jelajahi Produk👉👉 <i data-lucide="arrow-right" style="width:20px;height:20px;"></i> </button>
+       </div>
+      </div>
+     </div>
+     <svg class="w-full" viewbox="0 0 1440 60" fill="none"><path d="M0 60L1440 60L1440 0C1200 50 240 50 0 0L0 60Z" fill="#FDF6EE" />
+     </svg>
+    </section><!-- Features --> <!-- Pengetahuan Dasar Tape -->
+    <section class="max-w-6xl mx-auto px-4 py-16">
+     <h2 class="font-heading font-bold text-4xl text-center mb-4 anim-fade anim-d1" style="color: #3D2B1F;">Apa Itu Tape?</h2>
+     <p class="text-center text-lg mb-12 anim-fade anim-d2 max-w-3xl mx-auto" style="color: #8B7355;">Tape adalah makanan tradisional Indonesia yang dibuat melalui proses fermentasi karbohidrat bersama ragi. Proses alami ini menghasilkan rasa manis yang lezat tanpa perlu tambahan gula berlebihan.</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      <div class="anim-fade anim-d1 p-6 rounded-2xl" style="background: #F5EDE3;">
+       <div class="text-4xl mb-4">
+        🌾
+       </div>
+       <h3 class="font-heading font-bold text-xl mb-3" style="color: #3D2B1F;">Proses Fermentasi Alami</h3>
+       <p style="color: #5C4A3A;">Tape dibuat melalui fermentasi singkong atau ketan dengan ragi tradisional. Proses ini mengubah pati menjadi gula alami, menghasilkan rasa manis yang khas dan aroma yang sedap.</p>
+      </div>
+      <div class="anim-fade anim-d2 p-6 rounded-2xl" style="background: #F5EDE3;">
+       <div class="text-4xl mb-4">
+        💪
+       </div>
+       <h3 class="font-heading font-bold text-xl mb-3" style="color: #3D2B1F;">Kaya Manfaat</h3>
+       <p style="color: #5C4A3A;">Tape mengandung probiotik alami dari proses fermentasi yang baik untuk pencernaan. Juga kaya akan vitamin B dan mineral penting untuk kesehatan tubuh.</p>
+      </div>
+      <div class="anim-fade anim-d3 p-6 rounded-2xl" style="background: #F5EDE3;">
+       <div class="text-4xl mb-4">
+        👨‍👩‍👧
+       </div>
+       <h3 class="font-heading font-bold text-xl mb-3" style="color: #3D2B1F;">Warisan Budaya</h3>
+       <p style="color: #5C4A3A;">Tape adalah bagian dari warisan kuliner Indonesia selama berabad-abad. Setiap daerah memiliki ciri khasnya sendiri dalam membuat tape tradisional.</p>
+      </div>
+      <div class="anim-fade anim-d4 p-6 rounded-2xl" style="background: #F5EDE3;">
+       <div class="text-4xl mb-4">
+        🍽️
+       </div>
+       <h3 class="font-heading font-bold text-xl mb-3" style="color: #3D2B1F;">Serbaguna</h3>
+       <p style="color: #5C4A3A;">Tape dapat dimakan langsung, disajikan bersama es cendol, atau dijadikan bahan dasar berbagai olahan makanan lezat lainnya.</p>
+      </div>
+     </div>
+    </section><!-- Features -->
+    <section class="max-w-6xl mx-auto px-4 py-12">
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4"> 
+     </div>
+    </section>
+   </div><!-- PRODUCTS PAGE -->
+   <div id="products-page" class="page">
+    <section class="max-w-6xl mx-auto px-4 py-12">
+     <div class="breadcrumb" style="color: #8B7355; margin-bottom: 24px;"><a onclick="goToPage('home')" style="color: #8B5E3C;">Home</a> <span>/</span> <span style="color: #3D2B1F;">Produk</span>
+     </div>
+     <h1 class="font-heading font-bold text-4xl md:text-5xl mb-3 anim-fade" style="color: #3D2B1F;">Pilihan Tape Kami</h1>
+     <p class="text-lg mb-10 anim-fade anim-d1" style="color: #8B7355;">Fresh dari dapur, siap dikirim ke rumah Anda</p>
+     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Featured Product - Tape Singkong Original -->
+      <div class="product-card anim-fade anim-d1 sm:col-span-1 lg:col-span-2 lg:row-span-2 rounded-2xl overflow-hidden" style="background: linear-gradient(135deg, #8B5E3C, #6B4226); border: 3px solid #C0392B; position: relative;">
+       
+       <div class="p-6" style="background: rgba(253,246,238,0.95);">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold mb-3" style="background: #C0392B; color: #FDF6EE;">⭐ BESTSELLER</span>
+        <h3 class="font-heading font-bold text-2xl mb-2" style="color: #3D2B1F;">Tape Singkong Original</h3>
+        <img src="data:image/webp;base64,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" alt="">
+        <p class="text-sm mb-4" style="color: #8B7355;">Klasik yang tak tertandingi - manis alami, lembut sempurna. Favorit pelanggan setia kami!</p>
+        <p class="text-xs mb-4" style="color: #5C4A3A;">✨ Rasa autentik • 🌾 Bahan pilihan • 💚 Bebas pengawet</p>
+        <div class="flex items-end justify-between mb-4">
+         <div>
+          <span class="font-heading font-bold text-3xl" style="color: #8B5E3C;">Rp 25K</span> <span class="text-xs ml-1" style="color: #8B7355;">/ 500g</span>
+         </div>
+        </div><button onclick="addToCart(1)" class="w-full btn-add flex items-center justify-center gap-2 px-4 py-3 rounded-full font-bold text-lg" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;"> <i data-lucide="shopping-bag" style="width:20px;height:20px;"></i> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 2 -->
+      <div class="product-card anim-fade anim-d2 rounded-2xl overflow-hidden" style="background: #FFFFFF; border: 1px solid #E8D5C0;">
+       <div class="p-5">
+        <h3 class="font-heading font-bold text-lg mb-1" style="color: #3D2B1F;">Tape Ketan Hitam</h3>
+        <img src="https://tse4.mm.bing.net/th/id/OIP.6rrMDhJY0EduLaWclrmCFQHaE5?rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+        <p class="text-sm mb-3" style="color: #8B7355;">Ketan hitam pilihan, rasa legit khas</p>
+        <div class="flex items-end justify-between">
+         <div>
+          <span class="font-heading font-bold text-xl" style="color: #8B5E3C;">Rp 35K</span> <span class="text-xs ml-1" style="color: #8B7355;">/ 400g</span>
+         </div><button onclick="addToCart(2)" class="btn-add flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-sm" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;"> <i data-lucide="plus" style="width:16px;height:16px;"></i> Tambah </button>
+        </div>
+       </div>
+      </div><!-- Product 3 -->
+      <div class="product-card anim-fade anim-d3 rounded-2xl overflow-hidden" style="background: #FFFFFF; border: 1px solid #E8D5C0;">
+       <div class="p-5">
+        <h3 class="font-heading font-bold text-lg mb-1" style="color: #3D2B1F;">Tape Singkong Durian</h3>
+        <img src="https://tse2.mm.bing.net/th/id/OIP.K9TXLVEDFXLUicYc_K-bqwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+        <p class="text-sm mb-3" style="color: #8B7355;">Perpaduan tape &amp; durian Montong</p>
+        <div class="flex items-end justify-between">
+         <div>
+          <span class="font-heading font-bold text-xl" style="color: #8B5E3C;">Rp 45K</span> <span class="text-xs ml-1" style="color: #8B7355;">/ 500g</span>
+         </div><button onclick="addToCart(3)" class="btn-add flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-sm" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;"> <i data-lucide="plus" style="width:16px;height:16px;"></i> Tambah </button>
+        </div>
+       </div>
+      </div><!-- Product 4 -->
+      <div class="product-card anim-fade anim-d4 rounded-2xl overflow-hidden" style="background: #FFFFFF; border: 1px solid #E8D5C0;">
+       <div class="p-5">
+        <h3 class="font-heading font-bold text-lg mb-1" style="color: #3D2B1F;">Tape Ketan Putih</h3>
+        <img src="https://th.bing.com/th/id/OIP.vgB4ytIo1-O3169F7fZ6gQHaE8?w=282&h=187&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="">
+        <p class="text-sm mb-3" style="color: #8B7355;">Lembut, wangi, camilan sempurna</p>
+        <div class="flex items-end justify-between">
+         <div>
+          <span class="font-heading font-bold text-xl" style="color: #8B5E3C;">Rp 30K</span> <span class="text-xs ml-1" style="color: #8B7355;">/ 400g</span>
+         </div><button onclick="addToCart(4)" class="btn-add flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-sm" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;"> <i data-lucide="plus" style="width:16px;height:16px;"></i> Tambah </button>
+        </div>
+       </div>
+      </div><!-- Product 5 -->
+      <div class="product-card anim-fade anim-d5 rounded-2xl overflow-hidden" style="background: #FFFFFF; border: 1px solid #E8D5C0;">
+       <div class="p-5">
+        <h3 class="font-heading font-bold text-lg mb-1" style="color: #3D2B1F;">Paket Hemat Keluarga</h3>
+        <img src="https://th.bing.com/th/id/OIP.d38PbgCmCnU3iK15XtezFAHaEK?w=237&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="">
+        <p class="text-sm mb-3" style="color: #8B7355;">3 varian tape dalam paket spesial</p>
+        <div class="flex items-end justify-between">
+         <div>
+          <span class="font-heading font-bold text-xl" style="color: #8B5E3C;">Rp 85K</span> <span class="text-xs ml-1" style="color: #8B7355;">/ 1.2kg</span>
+         </div><button onclick="addToCart(5)" class="btn-add flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-sm" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;"> <i data-lucide="plus" style="width:16px;height:16px;"></i> Tambah </button>
+        </div>
+       </div>
+      </div><!-- Product 6 -->
+     </div>
+    </section>
+   </div><!-- CHECKOUT PAGE -->
+   <div id="checkout-page" class="page">
+    <section class="max-w-2xl mx-auto px-4 py-12">
+     <div class="breadcrumb" style="color: #8B7355; margin-bottom: 24px;"><a onclick="goToPage('home')" style="color: #8B5E3C;">Home</a> <span>/</span> <a onclick="goToPage('products')" style="color: #8B5E3C;">Produk</a> <span>/</span> <span style="color: #3D2B1F;">Checkout</span>
+     </div>
+     <h1 class="font-heading font-bold text-4xl mb-8 anim-fade" style="color: #3D2B1F;">Checkout Pesanan</h1><!-- Order Summary -->
+     <div class="mb-8 p-6 rounded-2xl" style="background: #F5EDE3;">
+      <h2 class="font-heading font-bold text-2xl mb-6" style="color: #3D2B1F;">Ringkasan Pesanan</h2>
+      <div id="checkout-items" class="mb-6"></div>
+      <div class="border-t-2 pt-4" style="border-color: #E8D5C0;">
+       <div class="flex justify-between items-center"><span class="font-heading font-bold text-xl" style="color: #3D2B1F;">Total</span> <span id="checkout-total" class="font-heading font-bold text-3xl" style="color: #8B5E3C;">Rp 0</span>
+       </div>
+      </div>
+     </div><!-- Customer Form -->
+     <form id="checkout-form" onsubmit="submitCheckout(event)" class="p-6 rounded-2xl" style="background: #FFFFFF; border: 1px solid #E8D5C0;">
+      <h2 class="font-heading font-bold text-2xl mb-6" style="color: #3D2B1F;">Data Penerima</h2>
+      <div class="mb-4"><label class="block font-semibold mb-2" style="color: #3D2B1F;">Nama Lengkap</label> <input type="text" id="customer_name" class="input-field" required placeholder="Nama Anda" style="background: #FDF6EE;">
+      </div>
+      <div class="mb-4"><label class="block font-semibold mb-2" style="color: #3D2B1F;">Nomor WhatsApp</label> <input type="text" id="customer_phone" class="input-field" required placeholder="62812345678" style="background: #FDF6EE;">
+      </div>
+      <div class="mb-4"><label class="block font-semibold mb-2" style="color: #3D2B1F;">Alamat Lengkap</label> <textarea id="customer_address" class="input-field" required placeholder="Jl. ..., Kota, Provinsi" rows="3" style="background: #FDF6EE;"></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-4 mb-6">
+       <div><label class="block font-semibold mb-2" style="color: #3D2B1F;">Kota</label> <input type="text" id="customer_city" class="input-field" required placeholder="Bandung" style="background: #FDF6EE;">
+       </div>
+       <div><label class="block font-semibold mb-2" style="color: #3D2B1F;">Kode Pos</label> <input type="text" id="customer_postal" class="input-field" required placeholder="40123" style="background: #FDF6EE;">
+       </div>
+      </div>
+      <div class="mb-6"><label class="block font-semibold mb-2" style="color: #3D2B1F;">Catatan (Opsional)</label> <textarea id="customer_notes" class="input-field" placeholder="Catatan khusus pesanan Anda..." rows="2" style="background: #FDF6EE;"></textarea>
+      </div>
+      <p>*Catatan : Kirim pesan ke nomor 62895328880396*</p>
+      <button type="submit" class="w-full py-4 rounded-full font-heading font-bold text-lg transition-all hover:scale-[1.02]" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;"> Pesan via WhatsApp </button> <button type="button" onclick="goToPage('products')" class="w-full mt-3 py-4 rounded-full font-semibold text-lg transition-all" style="background: #E8D5C0; color: #3D2B1F; border: none; cursor: pointer;"> Kembali ke Produk </button>
+    </form>
+    </section>
+   </div><!-- Footer -->
+   <footer class="py-10 text-center" style="background: #3D2B1F; color: #C4A882;">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-2xl mb-2">
+      🍚
+     </div>
+     <div id="footer-name" class="font-heading font-bold text-lg mb-1" style="color: #FDF6EE;">
+      TapeGo
+     </div>
+     <div id="footer-name" class="font-heading font-bold text-lg mb-1" style="color: #FDF6EE;">
+      Since 1967
+     </div>
+     <p class="text-sm mb-4">Jl. Hati Hati di Jalan Saat Jalan Jalan No.6767, Surabaya</p>
+     <div class="flex justify-center gap-4 mb-4"><a href="#" class="hover:opacity-80 transition-opacity"><i data-lucide="instagram" style="width:20px;height:20px;"></i></a> <a href="#" class="hover:opacity-80 transition-opacity"><i data-lucide="phone" style="width:20px;height:20px;"></i></a> <a href="#" class="hover:opacity-80 transition-opacity"><i data-lucide="mail" style="width:20px;height:20px;"></i></a>
+     </div>
+     <p class="text-xs opacity-60">© kami adalah kelompok 2</p>
+    </div>
+   </footer>
+  </div><!-- Cart Overlay -->
+  <div id="cart-overlay" class="overlay fixed inset-0 z-40 bg-black/40 opacity-0 pointer-events-none" onclick="toggleCart()"></div><!-- Cart Panel -->
+  <div id="cart-panel" class="cart-panel hidden-panel fixed top-0 right-0 z-50 h-full w-full max-w-md shadow-2xl flex flex-col" style="background: #FDF6EE;">
+   <div class="flex items-center justify-between p-5 border-b" style="border-color: #E8D5C0;">
+    <h3 class="font-heading font-bold text-xl" style="color: #3D2B1F;">Keranjang Belanja</h3><button onclick="toggleCart()" class="p-1 rounded-lg hover:bg-black/5 transition-colors" style="color: #8B5E3C; border: none; cursor: pointer;"> <i data-lucide="x" style="width:24px;height:24px;"></i> </button>
+   </div>
+   <div id="cart-items" class="flex-1 overflow-auto p-5">
+    <p id="cart-empty" class="text-center py-12" style="color: #8B7355;">Keranjang masih kosong 🛒</p>
+   </div>
+   <div id="cart-footer" class="p-5 border-t" style="border-color: #E8D5C0; display: none;">
+    <div class="flex justify-between mb-4"><span class="font-semibold" style="color: #3D2B1F;">Total</span> <span id="cart-total" class="font-heading font-bold text-xl" style="color: #8B5E3C;">Rp 0</span>
+    </div><button onclick="goToCheckout()" class="w-full py-3 rounded-full font-semibold text-lg transition-all hover:scale-[1.02]" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;"> Checkout </button>
+   </div>
+  </div><!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full font-semibold shadow-lg transition-all" style="background: #3D2B1F; color: #FDF6EE; opacity: 0; transform: translate(-50%, 20px); pointer-events: none;"><span id="toast-msg"></span>
+  </div>
+  <script>
+const products = [
+  { id: 1, name: "Tape Singkong Original", desc: "Klasik, manis alami, lembut sempurna", long_desc: "Tape singkong original dengan rasa manis alami dari singkong pilihan. Lembut, legit, dan cocok untuk camilan kapan saja.", price: 25000, emoji: "🍠", badge: "Best Seller", unit: "500g" },
+  { id: 2, name: "Tape Ketan Hitam", desc: "Ketan hitam pilihan, rasa legit khas", long_desc: "Tape ketan hitam premium dengan tekstur lembut dan rasa yang sangat khas. Dibuat dengan ketan pilihan terbaik.", price: 35000, emoji: "🍙", badge: "Premium", unit: "400g" },
+  { id: 3, name: "Tape Singkong Durian", desc: "Perpaduan tape dan durian Montong", long_desc: "Inovasi terbaru kami: perpaduan sempurna antara tape singkong dan durian Montong yang lezat.", price: 45000, emoji: "🥭", badge: "Baru!", unit: "500g" },
+  { id: 4, name: "Tape Ketan Putih", desc: "Lembut, wangi, cocok untuk camilan", long_desc: "Tape ketan putih lembut dengan aroma yang wangi. Sempurna untuk menemani hari Anda.", price: 30000, emoji: "🍚", badge: null, unit: "400g" },
+  { id: 5, name: "Paket Hemat Keluarga", desc: "3 varian tape dalam satu paket spesial", long_desc: "Paket hemat berisi 3 varian tape pilihan: Singkong Original, Ketan Hitam, dan Ketan Putih.", price: 85000, emoji: "🎁", badge: "Hemat 20%", unit: "1.2kg" },
+  { id: 6, name: "Tape Singkong Pandan", desc: "Aroma pandan wangi, rasa manis natural", long_desc: "Tape singkong dengan aroma pandan yang wangi dan rasa manis natural. Sangat nikmat!", price: 28000, emoji: "🌿", badge: null, unit: "500g" }
+];
+
+let cart = {};
+let cartOpen = false;
+
+function goToPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page + '-page').classList.add('active');
+  if (page === 'products') renderProducts();
+  window.scrollTo(0, 0);
+}
+
+function renderProducts() {
+  lucide.createIcons();
+}
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  const p = products.find(x => x.id === id);
+  showToast(`${p.emoji} ${p.name} ditambahkan!`);
+}
+
+function removeFromCart(id) {
+  if (cart[id] > 1) cart[id]--;
+  else delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = Object.values(cart).reduce((a, b) => a + b, 0);
+  const badge = document.getElementById('cart-badge');
+  badge.style.display = count > 0 ? 'flex' : 'none';
+  badge.textContent = count;
+
+  const itemsEl = document.getElementById('cart-items');
+  const emptyEl = document.getElementById('cart-empty');
+  const footerEl = document.getElementById('cart-footer');
+
+  const ids = Object.keys(cart);
+  if (ids.length === 0) {
+    emptyEl.style.display = 'block';
+    footerEl.style.display = 'none';
+    itemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  footerEl.style.display = 'block';
+
+  const existingEls = new Map([...itemsEl.querySelectorAll('.cart-item')].map(el => [el.dataset.id, el]));
+  let total = 0;
+
+  ids.forEach(id => {
+    const p = products.find(x => x.id === +id);
+    const subtotal = p.price * cart[id];
+    total += subtotal;
+
+    if (existingEls.has(id)) {
+      const el = existingEls.get(id);
+      el.querySelector('.ci-qty').textContent = cart[id];
+      el.querySelector('.ci-sub').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+      existingEls.delete(id);
+    } else {
+      const div = document.createElement('div');
+      div.className = 'cart-item flex items-center gap-3 mb-4 p-3 rounded-xl';
+      div.style.background = '#F5EDE3';
+      div.dataset.id = id;
+      div.innerHTML = `
+        <span class="text-3xl">${p.emoji}</span>
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-sm truncate" style="color: #3D2B1F;">${p.name}</p>
+          <p class="ci-sub text-sm font-semibold" style="color: #8B5E3C;">Rp ${subtotal.toLocaleString('id-ID')}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="removeFromCart(${id})" class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold" style="background: #E8D5C0; color: #3D2B1F; border: none; cursor: pointer;">−</button>
+          <span class="ci-qty font-semibold text-sm w-4 text-center" style="color: #3D2B1F;">${cart[id]}</span>
+          <button onclick="addToCart(${id})" class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold" style="background: #8B5E3C; color: #FDF6EE; border: none; cursor: pointer;">+</button>
+        </div>
+      `;
+      itemsEl.appendChild(div);
+    }
+  });
+
+  existingEls.forEach(el => el.remove());
+  document.getElementById('cart-total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+}
+
+function updateCheckoutUI() {
+  const itemsEl = document.getElementById('checkout-items');
+  const ids = Object.keys(cart);
+  let total = 0;
+
+  if (ids.length === 0) {
+    itemsEl.innerHTML = '<p style="color: #8B7355;">Keranjang kosong. Pilih produk terlebih dahulu.</p>';
+    return;
+  }
+
+  itemsEl.innerHTML = ids.map(id => {
+    const p = products.find(x => x.id === +id);
+    const subtotal = p.price * cart[id];
+    total += subtotal;
+    return `
+      <div class="flex justify-between mb-4 pb-4" style="border-bottom: 1px solid #D9CCC0;">
+        <div>
+          <p class="font-semibold" style="color: #3D2B1F;">${p.emoji} ${p.name}</p>
+          <p class="text-sm" style="color: #8B7355;">Rp ${p.price.toLocaleString('id-ID')} × ${cart[id]}</p>
+        </div>
+        <p class="font-semibold" style="color: #8B5E3C;">Rp ${subtotal.toLocaleString('id-ID')}</p>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('checkout-total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+}
+
+function toggleCart() {
+  cartOpen = !cartOpen;
+  const panel = document.getElementById('cart-panel');
+  const overlay = document.getElementById('cart-overlay');
+  if (cartOpen) {
+    panel.classList.remove('hidden-panel');
+    panel.classList.add('visible-panel');
+    overlay.style.opacity = '1';
+    overlay.style.pointerEvents = 'auto';
+  } else {
+    panel.classList.add('hidden-panel');
+    panel.classList.remove('visible-panel');
+    overlay.style.opacity = '0';
+    overlay.style.pointerEvents = 'none';
+  }
+}
+
+function goToCheckout() {
+  const ids = Object.keys(cart);
+  if (ids.length === 0) {
+    showToast('Pilih produk terlebih dahulu!');
+    return;
+  }
+  toggleCart();
+  goToPage('checkout');
+  updateCheckoutUI();
+}
+
+function submitCheckout(event) {
+  event.preventDefault();
+  
+  const name = document.getElementById('customer_name').value;
+  const phone = document.getElementById('customer_phone').value;
+  const address = document.getElementById('customer_address').value;
+  const city = document.getElementById('customer_city').value;
+  const postal = document.getElementById('customer_postal').value;
+  const notes = document.getElementById('customer_notes').value;
+
+  const items = Object.keys(cart).map(id => {
+    const p = products.find(x => x.id === +id);
+    return `${p.name} x${cart[id]} = Rp ${(p.price * cart[id]).toLocaleString('id-ID')}`;
+  });
+
+  const total = Object.keys(cart).reduce((t, id) => t + products.find(x => x.id === +id).price * cart[id], 0);
+
+  const msg = `*PESANAN TAPE WARISAN NUSANTARA*
+
+*DATA PENERIMA:*
+Nama: ${name}
+No. WhatsApp: ${phone}
+Alamat: ${address}
+Kota: ${city}
+Kode Pos: ${postal}
+
+*PESANAN:*
+${items.join('\n')}
+
+*Total: Rp ${total.toLocaleString('id-ID')}*
+
+${notes ? `*Catatan: ${notes}*` : ''}
+
+Terima kasih! 🙏`;
+
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  showToast('Pesanan terkirim ke WhatsApp!');
+  cart = {};
+  updateCartUI();
+  setTimeout(() => goToPage('home'), 1500);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translate(-50%, 0)';
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translate(-50%, 20px)'; }, 2000);
+}
+
+// Config
+const defaultConfig = {
+  shop_name: "TapeGo",
+  hero_title: "Tape Selera Nusantara",
+  hero_tagline: "Cita rasa tradisional, kemudahan modern. Tape berkualitas premium yang dibuat dengan resep autentik turun-temurun, kini hadir untuk Anda melalui TapeGo.",
+  promo_text: "🎉 Pesan Sekarang - Promo Spesial Tersedia!",
+  background_color: "#FDF6EE",
+  surface_color: "#FFFFFF",
+  text_color: "#3D2B1F",
+  primary_action: "#8B5E3C",
+  secondary_action: "#C0392B",
+  font_family: "Playfair Display",
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const c = { ...defaultConfig, ...config };
+
+  document.getElementById('nav-shop-name').textContent = c.shop_name;
+  document.getElementById('hero-title').textContent = c.hero_title;
+  document.getElementById('footer-name').textContent = c.shop_name;
+  document.getElementById('hero-tagline').textContent = c.hero_tagline;
+  document.getElementById('promo-badge').textContent = c.promo_text;
+
+  const app = document.getElementById('app');
+  app.style.backgroundColor = c.background_color;
+
+  document.querySelectorAll('.font-heading').forEach(el => {
+    el.style.fontFamily = `${c.font_family}, Georgia, serif`;
+  });
+
+  const base = c.font_size;
+  document.querySelectorAll('h1').forEach(el => el.style.fontSize = `${base * 2.5}px`);
+  document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${base * 1.9}px`);
+  document.querySelectorAll('h3').forEach(el => el.style.fontSize = `${base * 1.15}px`);
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+      { get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } }
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["shop_name", config.shop_name || defaultConfig.shop_name],
+    ["hero_title", config.hero_title || defaultConfig.hero_title],
+    ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+    ["promo_text", config.promo_text || defaultConfig.promo_text]
+  ])
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9efcbd6ce074ea77',t:'MTc3Njc3ODE5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
